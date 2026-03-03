@@ -383,3 +383,52 @@ async def invalidate_stats_cache():
         await cache.invalidate_pattern("stats:*")
         await cache.delete("user_count")
         await cache.delete("admin_count")
+
+
+def select_inventory_status() -> list[dict]:
+    """Return list of positions with available coordinate count per category."""
+    with Database().session() as s:
+        results = (
+            s.query(
+                Goods.name.label('position'),
+                Goods.category_name.label('category'),
+                Goods.price.label('price'),
+                func.count(ItemValues.id).label('available_count')
+            )
+            .outerjoin(ItemValues, Goods.name == ItemValues.item_name)
+            .group_by(Goods.name, Goods.category_name, Goods.price)
+            .order_by(Goods.category_name, Goods.name)
+            .all()
+        )
+        return [
+            {
+                'position': r.position,
+                'category': r.category,
+                'price': float(r.price),
+                'available_count': r.available_count,
+            }
+            for r in results
+        ]
+
+
+def select_recent_sales(limit: int = 20) -> list[dict]:
+    """Return last N purchases ordered by most recent first."""
+    with Database().session() as s:
+        results = (
+            s.query(BoughtGoods)
+            .order_by(BoughtGoods.bought_datetime.desc())
+            .limit(limit)
+            .all()
+        )
+        return [
+            {
+                'id': r.id,
+                'item_name': r.item_name,
+                'value': r.value,
+                'price': float(r.price),
+                'buyer_id': r.buyer_id,
+                'bought_datetime': r.bought_datetime,
+                'unique_id': r.unique_id,
+            }
+            for r in results
+        ]

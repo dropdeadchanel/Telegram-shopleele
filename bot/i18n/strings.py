@@ -1,4 +1,4 @@
-DEFAULT_LOCALE = "ru"
+DEFAULT_LOCALE = "lv"
 
 TRANSLATIONS: dict[str, dict[str, str]] = {
     "ru": {
@@ -714,5 +714,403 @@ TRANSLATIONS: dict[str, dict[str, str]] = {
         "errors.channel.telegram_forbidden_error": "Channel not found. Check the channel username for uploads @{channel}.",
         "errors.channel.telegram_bad_request": "Failed to send to the channel for uploads: {e}",
         "errors.general_error": "❌ Error: {e}",
+    },
+
+    "lv": {
+        # === Kopīgas pogas ===
+        "btn.shop": "🏪 Veikals",
+        "btn.rules": "📜 Noteikumi",
+        "btn.profile": "👤 Profils",
+        "btn.support": "🆘 Atbalsts",
+        "btn.channel": "ℹ Ziņu kanāls",
+        "btn.admin_menu": "🎛 Administratora panelis",
+        "btn.back": "⬅️ Atpakaļ",
+        "btn.to_menu": "🏠 Uz izvēlni",
+        "btn.close": "✖ Aizvērt",
+        "btn.buy": "🛒 Pirkt",
+        "btn.yes": "✅ Jā",
+        "btn.no": "❌ Nē",
+        "btn.check": "🔄 Pārbaudīt",
+        "btn.check_subscription": "🔄 Pārbaudīt abonementu",
+        "btn.pay": "💳 Apmaksāt",
+        "btn.check_payment": "🔄 Pārbaudīt maksājumu",
+        "btn.pay.crypto": "💎 CryptoPay",
+        "btn.pay.stars": "⭐ Telegram Stars",
+        "btn.pay.tg": "💸 Telegram Payments",
+
+        # === Administratora pogas (lietotāju pārvaldībai) ===
+        "btn.admin.view_profile": "👁 Skatīt profilu",
+        "btn.admin.promote": "⬆️ Iecelt par administratoru",
+        "btn.admin.demote": "⬇️ Noņemt administratoru",
+        "btn.admin.replenish_user": "💸 Papildināt bilanci",
+        "btn.admin.deduct_user": "💳 Atskaitīt no bilances",
+        "btn.admin.block": "🚫 Bloķēt",
+        "btn.admin.unblock": "✅ Atbloķēt",
+
+        # === Virsraksti / Vispārīgi teksti ===
+        "menu.title": "⛩️ Galvenā izvēlne",
+        "profile.caption": "👤 <b>Profils</b> — <a href='tg://user?id={id}'>{name}</a>",
+        "rules.not_set": "❌ Noteikumi nav pievienoti",
+
+        # === Abonēšanas plūsma ===
+        "subscribe.prompt": "Vispirms abonējiet ziņu kanālu",
+        "subscribe.open_channel": "Atvērt kanālu",
+
+        # === Profils ===
+        "profile.referral_id": "👤 <b>Referāls</b> — <code>{id}</code>",
+        "btn.replenish": "💳 Papildināt bilanci",
+        "btn.referral": "🎲 Referālu sistēma",
+        "btn.purchased": "🎁 Iegādātās koordinātas",
+
+        # === Profila informācijas rindas ===
+        "profile.id": "🆔 <b>ID</b> — <code>{id}</code>",
+        "profile.balance": "💳 <b>Bilance</b> — <code>{amount}</code> {currency}",
+        "profile.total_topup": "💵 <b>Kopā papildināts</b> — <code>{amount}</code> {currency}",
+        "profile.purchased_count": "🎁 <b>Iegādātas koordinātas</b> — {count} gab.",
+        "profile.registration_date": "🕢 <b>Reģistrācijas datums</b> — <code>{dt}</code>",
+
+        # === Referālu sistēma ===
+        "referral.title": "💚 Referālu sistēma",
+        "referral.link": "🔗 Saite: https://t.me/{bot_username}?start={user_id}",
+        "referral.count": "Referālu skaits: {count}",
+        "referral.description": (
+            "📔 Referālu sistēma ļaus jums nopelnīt naudu bez jebkādiem ieguldījumiem. "
+            "Jums vienkārši jāizplata sava referāla saite, un jūs saņemsiet "
+            "{percent}% no jūsu referālu papildinājumiem jūsu bota bilancē."
+        ),
+        "btn.view_referrals": "👥 Mani referāli",
+        "btn.view_earnings": "💰 Mani ienākumi",
+        "btn.back_to_referral": "⬅️ Uz referālu sistēmu",
+
+        "referrals.list.title": "👥 Jūsu referāli:",
+        "referrals.list.empty": "Jums vēl nav aktīvu referālu",
+        "referrals.item.format": "ID: {telegram_id} | Atnesa: {total_earned} {currency}",
+
+        "referral.earnings.title": "💰 Ienākumi no referāla <code>{telegram_id}</code> (<a href='tg://user?id={telegram_id}'>{name}</a>):",
+        "referral.earnings.empty": "No šī referāla <code>{id}</code> (<a href='tg://user?id={id}'>{name}</a>) vēl nav ienākumu",
+        "referral.earning.format": "{amount} {currency} | {date} | (no {original_amount} {currency})",
+        "referral.item.info": (
+            "💰 Ieņēmumu numurs: <code>{id}</code>\n"
+            "👤 Referāls: <code>{telegram_id}</code> (<a href='tg://user?id={telegram_id}'>{name}</a>)\n"
+            "🔢 Summa: {amount} {currency}\n"
+            "🕘 Datums: <code>{date}</code>\n"
+            "💵 No papildinājuma par {original_amount} {currency}"
+        ),
+
+        "all.earnings.title": "💰 Visi jūsu referālu ienākumi:",
+        "all.earnings.empty": "Jums vēl nav referālu ienākumu",
+        "all.earning.format": "{amount} {currency} no ID:{referral_id} | {date}",
+
+        "referrals.stats.template": (
+            "📊 Referālu sistēmas statistika:\n\n"
+            "👥 Aktīvie referāli: {active_count}\n"
+            "💰 Kopā nopelnīts: {total_earned} {currency}\n"
+            "📈 Kopējā referālu papildinājumu summa: {total_original} {currency}\n"
+            "🔢 Uzkrājumu skaits: {earnings_count}"
+        ),
+
+        # === Administratora galvenā izvēlne ===
+        "admin.menu.main": "⛩️ Administratora izvēlne",
+        "admin.menu.shop": "🛒 Veikala pārvaldība",
+        "admin.menu.goods": "📦 Pozīciju pārvaldība",
+        "admin.menu.categories": "📂 Kategoriju pārvaldība",
+        "admin.menu.users": "👥 Lietotāju pārvaldība",
+        "admin.menu.broadcast": "📝 Apraides ziņojums",
+        "admin.menu.rights": "Nepietiekamas tiesības",
+
+        # === Administratora lietotāju pārvaldība ===
+        "admin.users.prompt_enter_id": "👤 Ievadiet lietotāja ID, lai apskatītu | mainītu viņa datus",
+        "admin.users.invalid_id": "⚠️ Ievadiet derīgu ciparu lietotāja ID.",
+        "admin.users.profile_unavailable": "❌ Profils nav pieejams (šāda lietotāja nekad nav bijis)",
+        "admin.users.not_found": "❌ Lietotājs nav atrasts",
+        "admin.users.cannot_change_owner": "Nevar mainīt īpašnieka lomu",
+        "admin.users.referrals": "👥 <b>Lietotāja referāli</b> — {count}",
+        "admin.users.btn.view_referrals": "👥 Lietotāja referāli",
+        "admin.users.btn.view_earnings": "💰 Ienākumi",
+        "admin.users.role": "🎛 <b>Loma</b> — {role}",
+        "admin.users.set_admin.success": "✅ Loma piešķirta lietotājam {name}",
+        "admin.users.set_admin.notify": "✅ Jums piešķirta ADMINISTRATORA loma botā",
+        "admin.users.remove_admin.success": "✅ Loma atcelta lietotājam {name}",
+        "admin.users.remove_admin.notify": "❌ Jums atcelta ADMINISTRATORA loma botā",
+        "admin.users.balance.topped": "✅ Lietotāja {name} bilance papildināta par {amount} {currency}",
+        "admin.users.balance.topped.notify": "✅ Jūsu bilance papildināta par {amount} {currency}",
+        "admin.users.balance.deducted": "✅ No lietotāja {name} bilances atskaitīts {amount} {currency}",
+        "admin.users.balance.deducted.notify": "ℹ️ No jūsu bilances atskaitīts {amount} {currency}",
+        "admin.users.balance.insufficient": "❌ Nepietiek līdzekļu. Pašreizējā bilance: {balance} {currency}",
+        "admin.users.blocked.success": "🚫 Lietotājs {name} bloķēts",
+        "admin.users.unblocked.success": "✅ Lietotājs {name} atbloķēts",
+        "admin.users.cannot_block_owner": "❌ Nevar bloķēt īpašnieku",
+        "admin.users.status.blocked": "🚫 <b>Statuss</b> — Bloķēts",
+
+        # === Administratora veikala pārvaldības izvēlne ===
+        "admin.shop.menu.title": "⛩️ Veikala pārvaldības izvēlne",
+        "admin.shop.menu.statistics": "📊 Statistika",
+        "admin.shop.menu.inventory": "📦 Inventāra statuss",
+        "admin.shop.menu.sales_log": "📋 Pārdošanas žurnāls",
+        "admin.shop.menu.logs": "📁 Rādīt žurnālus",
+        "admin.shop.menu.admins": "👮 Administratori",
+        "admin.shop.menu.users": "👤 Lietotāji",
+        "admin.shop.menu.search_bought": "🔎 Meklēt iegādātu koordinātu",
+
+        # === Inventāra statuss ===
+        "admin.shop.inventory.title": "📦 <b>Inventāra statuss</b>",
+        "admin.shop.inventory.item": "📍 <b>{position}</b> [{category}] — <code>{count}</code> pieejamas | {price} {currency}",
+        "admin.shop.inventory.empty": "ℹ️ Inventārs ir tukšs",
+
+        # === Pārdošanas žurnāls ===
+        "admin.shop.sales.title": "📋 <b>Pārdošanas žurnāls</b> (pēdējie {count} pirkumi)",
+        "admin.shop.sales.item": "🛒 <b>{item}</b> — ID:<code>{buyer_id}</code> — <code>{date}</code> — <code>{price} {currency}</code>\n🗺️ <code>{value}</code>",
+        "admin.shop.sales.empty": "ℹ️ Pārdošanas žurnāls ir tukšs",
+
+        # === Administratora kategoriju pārvaldība ===
+        "admin.categories.menu.title": "⛩️ Kategoriju pārvaldības izvēlne",
+        "admin.categories.add": "➕ Pievienot kategoriju",
+        "admin.categories.rename": "✏️ Pārsaukt kategoriju",
+        "admin.categories.delete": "🗑 Dzēst kategoriju",
+        "admin.categories.prompt.add": "Ievadiet jaunās kategorijas nosaukumu:",
+        "admin.categories.prompt.delete": "Ievadiet dzēšamās kategorijas nosaukumu:",
+        "admin.categories.prompt.rename.old": "Ievadiet pārsaucamās kategorijas pašreizējo nosaukumu:",
+        "admin.categories.prompt.rename.new": "Ievadiet kategorijas jauno nosaukumu:",
+        "admin.categories.add.exist": "❌ Kategorija netika izveidota (tāda jau pastāv)",
+        "admin.categories.add.success": "✅ Kategorija izveidota",
+        "admin.categories.delete.not_found": "❌ Kategorija netika dzēsta (tāda neeksistē)",
+        "admin.categories.delete.success": "✅ Kategorija dzēsta",
+        "admin.categories.rename.not_found": "❌ Kategoriju nevar atjaunināt (tāda neeksistē)",
+        "admin.categories.rename.exist": "❌ Pārsaukšana nav iespējama (kategorija ar šādu nosaukumu jau pastāv)",
+        "admin.categories.rename.success": "✅ Kategorija \"{old}\" pārsaukta par \"{new}\"",
+
+        # === Administratora preču / pozīciju pārvaldība ===
+        "admin.goods.add_position": "➕ Pievienot pozīciju",
+        "admin.goods.add_item": "➕ Pievienot koordinātas pozīcijai",
+        "admin.goods.bulk_import": "📥 Masveida ielāde",
+        "admin.goods.update_position": "📝 Mainīt pozīciju",
+        "admin.goods.delete_position": "❌ Dzēst pozīciju",
+        "admin.goods.show_items": "📄 Rādīt koordinātas pozīcijā",
+        "admin.goods.add.prompt.name": "Ievadiet pozīcijas nosaukumu",
+        "admin.goods.add.name.exists": "❌ Pozīciju nevar izveidot (tāda jau pastāv)",
+        "admin.goods.add.prompt.description": "Ievadiet pozīcijas aprakstu:",
+        "admin.goods.add.prompt.price": "Ievadiet pozīcijas cenu (skaitlis {currency}):",
+        "admin.goods.add.price.invalid": "⚠️ Nepareiza cenas vērtība. Ievadiet skaitli.",
+        "admin.goods.add.prompt.category": "Ievadiet kategoriju, kurai piesaistīt pozīciju:",
+        "admin.goods.add.category.not_found": "❌ Pozīciju nevar izveidot (kategorija ievadīta nepareizi)",
+        "admin.goods.add.infinity.question": "Šai pozīcijai būs bezgalīgas vērtības? (visiem tiks nosūtīta viena kopija)",
+        "admin.goods.add.values.prompt_multi": (
+            "Nosūtiet koordinātas pa vienai ziņā.\n"
+            "Kad pabeigts — nospiediet «Pievienot norādītās koordinātas»."
+        ),
+        "admin.goods.add.values.added": "✅ Koordināta «{value}» pievienota sarakstam ({count} gab.)",
+        "admin.goods.add.result.created": "✅ Pozīcija izveidota.",
+        "admin.goods.add.result.added": "📦 Pievienotas koordinātas: <b>{n}</b>",
+        "admin.goods.add.result.skipped_db_dup": "↩️ Izlaists (jau bija DB): <b>{n}</b>",
+        "admin.goods.add.result.skipped_batch_dup": "🔁 Izlaists (dublikāts ievadē): <b>{n}</b>",
+        "admin.goods.add.result.skipped_invalid": "🚫 Izlaists (tukšs/nepareizs): <b>{n}</b>",
+        "admin.goods.add.single.prompt_value": "Ievadiet vienu koordinātas vērtību pozīcijai:",
+        "admin.goods.add.single.empty": "⚠️ Vērtība nevar būt tukša.",
+        "admin.goods.add.single.created": "✅ Pozīcija izveidota, vērtība pievienota",
+        "btn.add_values_finish": "Pievienot norādītās koordinātas",
+        "admin.goods.position.not_found": "❌ Nav koordinātu (tāda pozīcija neeksistē)",
+        "admin.goods.list_in_position.empty": "ℹ️ Šajā pozīcijā pagaidām nav koordinātu.",
+        "admin.goods.list_in_position.title": "Koordinātas pozīcijā:",
+        "admin.goods.item.invalid": "Nepareizi dati",
+        "admin.goods.item.invalid_id": "Nepareizs koordinātas ID",
+        "admin.goods.item.not_found": "Koordināta nav atrasta",
+        "admin.goods.prompt.enter_item_name": "Ievadiet pozīcijas nosaukumu",
+        "admin.goods.menu.title": "⛩️ Pozīciju pārvaldības izvēlne",
+
+        # === Masveida ielāde ===
+        "admin.goods.bulk_import.prompt.position": "Ievadiet pozīcijas nosaukumu koordinātu masveida ielādei:",
+        "admin.goods.bulk_import.position.not_found": "❌ Pozīcija nav atrasta. Vispirms izveidojiet pozīciju.",
+        "admin.goods.bulk_import.position.infinity": "❌ Masveida ielāde nav pieejama bezgalīgām pozīcijām.",
+        "admin.goods.bulk_import.prompt.values": (
+            "Iekopējiet koordinātas (viena rindā vai atdalītas ar semikolu):\n\n"
+            "<i>Piemērs:\n"
+            "59.123456,24.456789\n"
+            "59.654321;24.987654\n"
+            "58.999999,25.111111</i>"
+        ),
+        "admin.goods.bulk_import.success": (
+            "✅ <b>Masveida ielāde pabeigta!</b>\n\n"
+            "📦 Pievienots: <b>{added}</b> koordinātes\n"
+            "↩️ Izlaists (dublikāts DB): <b>{db_dup}</b>\n"
+            "🔁 Izlaists (dublikāts ievadē): <b>{batch_dup}</b>\n"
+            "🚫 Izlaists (tukšs): <b>{invalid}</b>"
+        ),
+
+        # === Administratora preču atjaunināšanas plūsma ===
+        "admin.goods.update.amount.prompt.name": "Ievadiet pozīcijas nosaukumu",
+        "admin.goods.update.amount.not_exists": "❌ Koordinātu nevar pievienot (tāda pozīcija neeksistē)",
+        "admin.goods.update.amount.infinity_forbidden": "❌ Koordinātu nevar pievienot (šai pozīcijai ir bezgalīga vērtība)",
+        "admin.goods.update.values.result.title": "✅ Koordinātas pievienotas",
+        "admin.goods.update.position.invalid": "Pozīcija nav atrasta.",
+        "admin.goods.update.position.exists": "Pozīcija ar šādu nosaukumu jau pastāv.",
+        "admin.goods.update.prompt.name": "Ievadiet pozīcijas nosaukumu",
+        "admin.goods.update.not_exists": "❌ Pozīciju nevar mainīt (tāda neeksistē)",
+        "admin.goods.update.prompt.new_name": "Ievadiet jaunu pozīcijas nosaukumu:",
+        "admin.goods.update.prompt.description": "Ievadiet pozīcijas aprakstu:",
+        "admin.goods.update.infinity.make.question": "Vai vēlaties padarīt koordinātas bezgalīgas?",
+        "admin.goods.update.infinity.deny.question": "Vai vēlaties atcelt bezgalīgās koordinātas?",
+        "admin.goods.update.success": "✅ Pozīcija atjaunināta",
+
+        # === Administratora pozīciju dzēšanas plūsma ===
+        "admin.goods.delete.prompt.name": "Ievadiet pozīcijas nosaukumu",
+        "admin.goods.delete.position.not_found": "❌ Pozīcija netika dzēsta (tāda neeksistē)",
+        "admin.goods.delete.position.success": "✅ Pozīcija dzēsta",
+        "admin.goods.item.delete.button": "❌ Dzēst koordinātu",
+        "admin.goods.item.already_deleted_or_missing": "Koordināta jau dzēsta vai nav atrasta",
+        "admin.goods.item.deleted": "✅ Koordināta dzēsta",
+
+        # === Administratora koordinātas informācija ===
+        "admin.goods.item.info.position": "<b>Pozīcija</b>: <code>{name}</code>",
+        "admin.goods.item.info.price": "<b>Cena</b>: <code>{price}</code> {currency}",
+        "admin.goods.item.info.id": "<b>Unikālais ID</b>: <code>{id}</code>",
+        "admin.goods.item.info.value": "<b>Koordināta</b>: <code>{value}</code>",
+
+        # === Administratora žurnāli ===
+        "admin.shop.logs.caption": "Bota žurnāli",
+        "admin.shop.logs.empty": "❗️ Žurnālu pagaidām nav",
+
+        # === Grupas paziņojumi ===
+        "shop.group.new_upload": "Jauna ielāde",
+        "shop.group.item": "Prece",
+        "shop.group.count": "Daudzums",
+
+        # === Administratora statistika ===
+        "admin.shop.stats.template": (
+            "Veikala statistika:\n"
+            "➖➖➖➖➖➖➖➖➖➖➖➖➖\n"
+            "<b>◽LIETOTĀJI</b>\n"
+            "◾️Jauni lietotāji (24h): {today_users}\n"
+            "◾️Kopā administratoru: {admins}\n"
+            "◾️Kopā lietotāju: {users}\n"
+            "➖➖➖➖➖➖➖➖➖➖➖➖➖\n"
+            "◽<b>FINANŠES</b>\n"
+            "◾Pārdošana (24h): {today_orders} {currency}\n"
+            "◾Kopā pārdots: {all_orders} {currency}\n"
+            "◾Papildinājumi (24h): {today_topups} {currency}\n"
+            "◾Sistēmā esošie līdzekļi: {system_balance} {currency}\n"
+            "◾Kopā papildināts: {all_topups} {currency}\n"
+            "➖➖➖➖➖➖➖➖➖➖➖➖➖\n"
+            "◽<b>CITS</b>\n"
+            "◾Koordinātas: {items} gab.\n"
+            "◾Pozīcijas: {goods} gab.\n"
+            "◾Kategorijas: {categories} gab.\n"
+            "◾Pārdotās koordinātas: {sold_count} gab."
+        ),
+
+        # === Administratora saraksti un apraides ===
+        "admin.shop.admins.title": "👮 Bota administratori:",
+        "admin.shop.users.title": "Bota lietotāji:",
+        "admin.shop.bought.prompt_id": "Ievadiet iegādātās koordinātas unikālo ID",
+        "admin.shop.bought.not_found": "❌ Koordināta ar norādīto unikālo ID nav atrasta",
+        "broadcast.prompt": "Nosūtiet ziņojumu apraides izplatīšanai:",
+        "broadcast.creating": "📤 Sākam izplatīšanu...\n👥 Kopējais lietotāju skaits: {ids}",
+        "broadcast.progress": (
+            "📤 Izplatīšana notiek...\n\n"
+            "📊 Progress: {progress:.1f}%\n"
+            "✅ Nosūtīts: {sent}/{total}\n"
+            "❌ Kļūdas: {failed}\n"
+            "⏱ Pagājušais laiks: {time} sek."
+        ),
+        "broadcast.done": (
+            "✅ Izplatīšana pabeigta!\n\n"
+            "📊 Statistika:\n"
+            "👥 Kopā: {total}\n"
+            "✅ Piegādāts: {sent}\n"
+            "❌ Nepiegādāts: {failed}\n"
+            "🚫 Bloķēja botu: ~{blocked}\n"
+            "📈 Veiksmīgums: {success}%\n"
+            "⏱ Laiks: {duration} sek."
+        ),
+        "broadcast.cancel": "❌ Izplatīšana atcelta",
+        "broadcast.warning": "Nav aktīvas izplatīšanas",
+
+        # === Maksājumi / Bilances papildināšana ===
+        "payments.replenish_prompt": "Ievadiet papildināšanas summu {currency}:",
+        "payments.replenish_invalid": "❌ Nepareiza summa. Ievadiet skaitli no {min_amount} līdz {max_amount} {currency}.",
+        "payments.deduct_prompt": "Ievadiet atskaitīšanas summu {currency}:",
+        "payments.deduct_invalid": "❌ Nepareiza summa. Ievadiet skaitli no {min_amount} līdz {max_amount} {currency}.",
+        "payments.method_choose": "Izvēlieties maksājuma veidu:",
+        "payments.not_configured": "❌ Papildināšana nav konfigurēta",
+        "payments.session_expired": "Maksājuma sesija ir beigusies. Sāciet no jauna.",
+        "payments.crypto.create_fail": "❌ Kļūda, veidojot rēķinu: {error}",
+        "payments.crypto.api_error": "❌ CryptoPay API kļūda: {error}",
+        "payments.crypto.check_fail": "❌ Maksājuma pārbaudes kļūda: {error}",
+        "payments.stars.create_fail": "❌ Neizdevās izsniegt Stars rēķinu: {error}",
+        "payments.fiat.create_fail": "❌ Neizdevās izsniegt rēķinu: {error}",
+        "payments.no_active_invoice": "❌ Nav aktīvu rēķinu. Sāciet papildināšanu no jauna.",
+        "payments.invoice_not_found": "❌ Rēķins nav atrasts. Lūdzu, sāciet no jauna.",
+        "payments.not_paid_yet": "⌛️ Maksājums vēl nav veikts.",
+        "payments.expired": "❌ Rēķina derīguma termiņš beidzies.",
+        "payments.invoice.summary": (
+            "💵 Papildināšanas summa: {amount} {currency}.\n"
+            "⌛️ Jums ir {minutes} minūtes apmaksai.\n"
+            "<b>❗️ Pēc apmaksas nospiediet pogu «{button}»</b>"
+        ),
+        "payments.unable_determine_amount": "❌ Neizdevās noteikt apmaksājamo summu.",
+        "payments.topped_simple": "✅ Bilance papildināta par {amount} {currency}",
+        "payments.topped_with_suffix": "✅ Bilance papildināta par {amount} {currency} ({suffix})",
+        "payments.success_suffix.stars": "Telegram Stars",
+        "payments.success_suffix.tg": "Telegram Payments",
+        "payments.referral.bonus": "✅ Jūs saņēmāt {amount} {currency} no sava referāla <a href='tg://user?id={id}'>{name}</a>",
+        "payments.invoice.title.topup": "Bilances papildināšana",
+        "payments.invoice.desc.topup.stars": "Papildināšana par {amount} {currency} caur Telegram Stars",
+        "payments.invoice.desc.topup.fiat": "Apmaksa caur Telegram Payments (karte)",
+        "payments.invoice.label.fiat": "Papildināšana par {amount} {currency}",
+        "payments.invoice.label.stars": "{stars} ⭐️",
+        "payments.already_processed": "Šis maksājums jau ir apstrādāts ✅",
+        "payments.processing_error": "Kļūda, apstrādājot maksājumu. Lūdzu, mēģiniet vēlāk.",
+
+        # === Veikala pārlūkošana (kategorijas / preces / preces lapa) ===
+        "shop.categories.title": "🏪 Veikala kategorijas",
+        "shop.goods.choose": "🏪 Izvēlieties vajadzīgo preci",
+        "shop.item.not_found": "Prece nav atrasta",
+        "shop.item.title": "🏪 Prece {name}",
+        "shop.item.description": "Apraksts: {description}",
+        "shop.item.price": "Cena — {amount} {currency}",
+        "shop.item.quantity_unlimited": "Daudzums — neierobežots",
+        "shop.item.quantity_left": "Pieejamas koordinātas — {count} gab.",
+        "shop.insufficient_funds": "❌ Nepietiek līdzekļu",
+        "shop.out_of_stock": "❌ Koordinātas nav pieejamas",
+        "shop.purchase.success": (
+            "✅ Koordināta iegādāta!\n"
+            "<b>Bilance</b>: <i>{balance}</i> {currency}\n\n"
+            "🗺️ <b>Jūsu koordināta:</b>\n"
+            "<code>{value}</code>"
+        ),
+        "shop.purchase.processing": "⏳ Apstrādājam pirkumu...",
+        "shop.purchase.fail.user_not_found": "❌ Lietotājs nav atrasts sistēmā",
+        "shop.purchase.fail.general": "❌ Kļūda pirkuma laikā: {message}",
+
+        # === Pirkumi ===
+        "purchases.title": "🗺️ Iegādātās koordinātas:",
+        "purchases.pagination.invalid": "Nepareizi lapošanas dati",
+        "purchases.item.not_found": "Pirkums nav atrasts",
+        "purchases.item.name": "<b>🧾 Prece</b>: <code>{name}</code>",
+        "purchases.item.price": "<b>💵 Cena</b>: <code>{amount}</code> {currency}",
+        "purchases.item.datetime": "<b>🕒 Pirkuma datums</b>: <code>{dt}</code>",
+        "purchases.item.unique_id": "<b>🧾 Unikālais ID</b>: <code>{uid}</code>",
+        "purchases.item.value": "<b>🗺️ Koordināta</b>:\n<code>{value}</code>",
+        "purchases.item.buyer": "<b>Pircējs</b>: <code>{buyer}</code>",
+
+        # === Starpniekprogrammatūra ===
+        "middleware.ban": "⏳ Jūs īslaicīgi bloķēts. Uzgaidiet {time} sekundes",
+        "middleware.above_limits": "⚠️ Pārāk daudz pieprasījumu! Jūs īslaicīgi bloķēts.",
+        "middleware.waiting": "⏳ Uzgaidiet {time} sekundes pirms nākamās darbības.",
+        "middleware.security.session_outdated": "⚠️ Sesija ir novecojusi. Lūdzu, sāciet no jauna.",
+        "middleware.security.invalid_data": "❌ Nepieļaujami dati",
+        "middleware.security.blocked": "❌ Piekļuve bloķēta",
+        "middleware.security.not_admin": "⛔ Nepietiekamas tiesības",
+        "middleware.security.invalid_csrf": "⚠️ Sesija beigusies. Lūdzu, mēģiniet vēlreiz.",
+
+        # === Kļūdas ===
+        "errors.not_subscribed": "Jūs neabonējāt kanālu",
+        "errors.something_wrong": "❌ Kaut kas nogāja greizi. Mēģiniet vēlreiz.",
+        "errors.pagination_invalid": "Nepareizi lapošanas dati",
+        "errors.invalid_data": "❌ Nepareizi dati",
+        "errors.id_should_be_number": "❌ ID jābūt skaitlim.",
+        "errors.channel.telegram_not_found": "Nevaru rakstīt kanālā. Pievienojiet mani kā administratoru @{channel} ar tiesībām publicēt ziņas.",
+        "errors.channel.telegram_forbidden_error": "Kanāls nav atrasts. Pārbaudiet kanāla lietotājvārdu @{channel}.",
+        "errors.channel.telegram_bad_request": "Neizdevās nosūtīt kanālā: {e}",
+        "errors.general_error": "❌ Kļūda: {e}",
     },
 }

@@ -15,7 +15,8 @@ from bot.database.methods import (
     select_all_orders, select_today_operations, select_users_balance, select_all_operations,
     select_count_items, select_count_goods, select_count_categories, select_count_bought_items,
     select_bought_item, check_user_referrals, check_role_name_by_id, select_user_items,
-    select_user_operations, query_admins, query_all_users, check_user_cached
+    select_user_operations, query_admins, query_all_users, check_user_cached,
+    select_inventory_status, select_recent_sales
 )
 from bot.keyboards import back, simple_buttons, lazy_paginated_keyboard
 from bot.filters import HasPermissionFilter
@@ -46,6 +47,8 @@ async def shop_callback_handler(call: CallbackQuery):
     """
     actions = [
         (localize("admin.shop.menu.statistics"), "statistics"),
+        (localize("admin.shop.menu.inventory"), "inventory_status"),
+        (localize("admin.shop.menu.sales_log"), "sales_log"),
         (localize("admin.shop.menu.logs"), "show_logs"),
         (localize("admin.shop.menu.admins"), "admins_list"),
         (localize("admin.shop.menu.users"), "users_list"),
@@ -339,3 +342,78 @@ async def process_item_show(message: Message, state: FSMContext):
         audit_logger.error(f"Search error: {e}")
 
     await state.clear()
+
+
+@router.callback_query(F.data == "inventory_status", HasPermissionFilter(Permission.SHOP_MANAGE))
+async def inventory_status_callback_handler(call: CallbackQuery):
+    """
+    Show available coordinate count per position grouped by category.
+    """
+    rows = select_inventory_status()
+
+    if not rows:
+        await call.message.edit_text(
+            localize("admin.shop.inventory.empty"),
+            reply_markup=back("shop_management")
+        )
+        return
+
+    lines = [localize("admin.shop.inventory.title"), ""]
+    for row in rows:
+        lines.append(
+            localize(
+                "admin.shop.inventory.item",
+                position=row['position'],
+                category=row['category'],
+                count=row['available_count'],
+                price=row['price'],
+                currency=EnvKeys.PAY_CURRENCY,
+            )
+        )
+
+    await call.message.edit_text(
+        "\n".join(lines),
+        parse_mode="HTML",
+        reply_markup=back("shop_management")
+    )
+
+
+@router.callback_query(F.data == "sales_log", HasPermissionFilter(Permission.SHOP_MANAGE))
+async def sales_log_callback_handler(call: CallbackQuery):
+    """
+    Show the last 20 purchases with buyer info and coordinate value.
+    """
+    rows = select_recent_sales(limit=20)
+
+    if not rows:
+        await call.message.edit_text(
+            localize("admin.shop.sales.empty"),
+            reply_markup=back("shop_management")
+        )
+        return
+
+    lines = [localize("admin.shop.sales.title", count=len(rows)), ""]
+    for row in rows:
+        dt_str = row['bought_datetime'].strftime("%d.%m.%Y %H:%M") if row['bought_datetime'] else "—"
+        lines.append(
+            localize(
+                "admin.shop.sales.item",
+                item=row['item_name'],
+                buyer_id=row['buyer_id'],
+                date=dt_str,
+                value=row['value'],
+                price=row['price'],
+                currency=EnvKeys.PAY_CURRENCY,
+            )
+        )
+
+    text = "\n".join(lines)
+    # Telegram message limit is 4096; truncate if needed
+    if len(text) > 4000:
+        text = text[:4000] + "\n..."
+
+    await call.message.edit_text(
+        text,
+        parse_mode="HTML",
+        reply_markup=back("shop_management")
+    )

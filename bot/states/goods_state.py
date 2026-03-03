@@ -8,6 +8,12 @@ class GoodsFSM(StatesGroup):
     waiting_bought_item_id = State()
 
 
+class BulkImportFSM(StatesGroup):
+    """FSM for bulk import of coordinates into an existing position."""
+    waiting_position_name = State()
+    waiting_coordinates = State()
+
+
 class AddItemFSM(StatesGroup):
     """
     FSM for step-by-step creation of a position (product):

@@ -7,13 +7,15 @@ from aiogram.types import CallbackQuery, Message
 from bot.handlers.other import generate_short_hash
 from bot.i18n import localize
 from bot.database.models import Permission
-from bot.database.methods import check_item_cached, delete_item, get_item_info_cached, get_goods_info, delete_item_from_position, \
-    query_items_in_position
+from bot.database.methods import (
+    check_item_cached, delete_item, get_item_info_cached, get_goods_info,
+    delete_item_from_position, query_items_in_position, add_values_to_item, check_value
+)
 from bot.keyboards.inline import back, simple_buttons, lazy_paginated_keyboard
 from bot.logger_mesh import audit_logger
 from bot.filters import HasPermissionFilter
 from bot.misc import EnvKeys, LazyPaginator
-from bot.states import GoodsFSM
+from bot.states import GoodsFSM, BulkImportFSM
 
 router = Router()
 
@@ -26,6 +28,7 @@ async def goods_management_callback_handler(call: CallbackQuery, state):
     actions = [
         (localize("admin.goods.add_position"), "add_item"),
         (localize("admin.goods.add_item"), "update_item_amount"),
+        (localize("admin.goods.bulk_import"), "bulk_import_coords"),
         (localize("admin.goods.update_position"), "update_item"),
         (localize("admin.goods.delete_position"), "delete_item"),
         (localize("admin.goods.show_items"), "show__items_in_position"),
@@ -33,6 +36,101 @@ async def goods_management_callback_handler(call: CallbackQuery, state):
     ]
     markup = simple_buttons(actions, per_row=1)
     await call.message.edit_text(localize('admin.goods.menu.title'), reply_markup=markup)
+    await state.clear()
+
+
+@router.callback_query(F.data == 'bulk_import_coords', HasPermissionFilter(permission=Permission.SHOP_MANAGE))
+async def bulk_import_callback_handler(call: CallbackQuery, state: FSMContext):
+    """
+    Start bulk import flow — ask for position name.
+    """
+    await call.message.edit_text(
+        localize('admin.goods.bulk_import.prompt.position'),
+        reply_markup=back("goods_management")
+    )
+    await state.set_state(BulkImportFSM.waiting_position_name)
+
+
+@router.message(BulkImportFSM.waiting_position_name, F.text)
+async def bulk_import_position_name(message: Message, state: FSMContext):
+    """
+    Validate position exists and is not infinite, then ask for coordinates block.
+    """
+    position_name = message.text.strip()
+    item = await check_item_cached(position_name)
+    if not item:
+        await message.answer(
+            localize('admin.goods.bulk_import.position.not_found'),
+            reply_markup=back('goods_management')
+        )
+        await state.clear()
+        return
+
+    if check_value(position_name):
+        await message.answer(
+            localize('admin.goods.bulk_import.position.infinity'),
+            reply_markup=back('goods_management')
+        )
+        await state.clear()
+        return
+
+    await state.update_data(bulk_position_name=position_name)
+    await message.answer(
+        localize('admin.goods.bulk_import.prompt.values'),
+        reply_markup=back('goods_management')
+    )
+    await state.set_state(BulkImportFSM.waiting_coordinates)
+
+
+@router.message(BulkImportFSM.waiting_coordinates, F.text)
+async def bulk_import_coordinates(message: Message, state: FSMContext):
+    """
+    Receive text block with coordinates (one per line or semicolon-separated),
+    split and add each as a unique ItemValue to the specified position.
+    """
+    data = await state.get_data()
+    position_name = data.get('bulk_position_name')
+
+    raw_text = message.text or ""
+    # Split by newlines and semicolons
+    raw_lines = []
+    for segment in raw_text.replace(';', '\n').splitlines():
+        raw_lines.append(segment.strip())
+
+    added = 0
+    skipped_db_dup = 0
+    skipped_batch_dup = 0
+    skipped_invalid = 0
+    seen_in_batch: set[str] = set()
+
+    for line in raw_lines:
+        if not line:
+            skipped_invalid += 1
+            continue
+        if line in seen_in_batch:
+            skipped_batch_dup += 1
+            continue
+        seen_in_batch.add(line)
+
+        if add_values_to_item(position_name, line, False):
+            added += 1
+        else:
+            skipped_db_dup += 1
+
+    text = localize(
+        'admin.goods.bulk_import.success',
+        added=added,
+        db_dup=skipped_db_dup,
+        batch_dup=skipped_batch_dup,
+        invalid=skipped_invalid
+    )
+    await message.answer(text, parse_mode="HTML", reply_markup=back("goods_management"))
+
+    admin_info = await message.bot.get_chat(message.from_user.id)
+    audit_logger.info(
+        f'Admin {message.from_user.id} ({admin_info.first_name}) '
+        f'bulk-imported {added} coords into position "{position_name}"'
+    )
     await state.clear()
 
 
